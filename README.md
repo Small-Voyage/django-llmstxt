@@ -160,6 +160,9 @@ uv sync
 uv run pytest
 ```
 
+Releases: bump `version` in `pyproject.toml`, add the changes to `CHANGELOG.md`, then publish a GitHub release tagged
+`vX.Y.Z`; the `release` workflow tests, builds and uploads it to PyPI.
+
 ## License
 
 MIT. Made by [Small Voyage](https://www.smallvoyage.com), small-group tours of Turkey.
