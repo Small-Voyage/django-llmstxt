@@ -13,7 +13,9 @@ Built and used in production at [Small Voyage](https://www.smallvoyage.com), whi
   wrong, so a test can fail before a broken file goes live.
 - **Gives pages a Markdown version** at their own URL plus `index.md` (`/about/` → `/about/index.md`), converted from the
   page's own rendered HTML: its `<main>`, without navigation, scripts, forms, images or hidden elements.
-- **Answers `Accept: text/markdown`** on those pages with the Markdown version (`Vary: Accept`).
+- **Answers `Accept: text/markdown`** on those pages with the Markdown version, as a new response marked
+  `Cache-Control: private` and `Vary: Accept`, so a CDN that ignores `Vary` never hands it to browsers. If your CDN
+  caches HTML, let requests with `Accept: text/markdown` through to the origin.
 - **Adds the discovery links**: `<link rel="alternate" type="text/markdown">` and `<link rel="describedby">` in the
   page's `<head>`, and the same as an HTTP `Link:` header, which also reaches the Markdown files themselves.
 - **Knows which llms.txt covers a page**: the most specific one, so `/docs/setup/` points at `/docs/llms.txt` when

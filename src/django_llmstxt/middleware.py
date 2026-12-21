@@ -1,5 +1,7 @@
+import copy
 import re
 
+from django.http import HttpResponse
 from django.urls import Resolver404, resolve
 from django.utils.cache import patch_vary_headers
 
@@ -83,16 +85,26 @@ class LlmsTxtMiddleware:
         if not wants_markdown(request):
             request._llmstxt_vary = True
             return None
-        request.path += "index.md"
-        request.path_info += "index.md"
-        response = self.get_response(request)
-        if response.status_code == 200:
-            patch_vary_headers(response, ("Accept",))
-            return self._add_links(request, response)
-        # No Markdown after all (a noindex page): serve the page.
-        request.path = request.path[: -len("index.md")]
-        request.path_info = request.path_info[: -len("index.md")]
-        return None
+        # A copy: when there is no Markdown after all (a noindex page), the
+        # page itself is still to be served from the untouched request.
+        inner = copy.copy(request)
+        inner.path += "index.md"
+        inner.path_info += "index.md"
+        response = self.get_response(inner)
+        if response.status_code != 200 or not response.get("Content-Type", "").startswith("text/markdown"):
+            request._llmstxt_vary = True
+            return None
+        # A new response, so nothing that let a cache keep the index.md
+        # (an edge-cache header, a long max-age) comes along: this one sits
+        # at the page's own address, and a cache that ignores Vary: Accept
+        # would hand it to browsers.
+        markdown = HttpResponse(response.content, content_type=response["Content-Type"])
+        for header in ("Content-Language", "Link"):
+            if response.has_header(header):
+                markdown[header] = response[header]
+        markdown["Cache-Control"] = "private"
+        patch_vary_headers(markdown, ("Accept",))
+        return self._add_links(request, markdown)
 
     def _add_links(self, request, response):
         if getattr(request, "_llmstxt_vary", False):

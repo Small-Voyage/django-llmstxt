@@ -38,7 +38,9 @@ def handmade(request):
 
 
 def handmade_md(request):
-    return markdown_response("# Handmade\n")
+    response = markdown_response("# Handmade\n")
+    response["X-Edge-Cache"] = "1"
+    return response
 
 
 urlpatterns = i18n_patterns(

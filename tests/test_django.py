@@ -87,10 +87,12 @@ def test_negotiation(client):
     assert response.status_code == 200
     assert response["Content-Type"].startswith("text/markdown")
     assert response.content.decode().startswith("# About us")
+    assert response["Cache-Control"] == "private"
     assert "accept" in [v.strip().lower() for v in response["Vary"].split(",")]
     assert response["Link"] == '<https://example.test/llms.txt>; rel="describedby"'
     handmade = client.get("/handmade/", HTTP_ACCEPT="text/markdown, text/html;q=0.5")
     assert handmade.content == b"# Handmade\n"
+    assert "X-Edge-Cache" not in handmade  # the view's own cache marks stay with index.md
 
 
 def test_negotiation_falls_back_to_html(client):
