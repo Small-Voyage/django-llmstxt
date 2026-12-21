@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "django-llmstxt"
+version = "0.1.0"
+description = "llms.txt files, Markdown versions of pages and llmstxt.org discovery links for Django sites."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Small Voyage", email = "info@smallvoyage.com" }]
+keywords = ["django", "llms.txt", "llmstxt", "markdown", "ai", "agents", "seo", "geo"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Django",
+    "Framework :: Django :: 4.2",
+    "Framework :: Django :: 5.0",
+    "Framework :: Django :: 5.1",
+    "Framework :: Django :: 5.2",
+    "Framework :: Django :: 6.0",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+]
+dependencies = ["Django>=4.2", "beautifulsoup4>=4.12", "markdownify>=0.13"]
+
+[project.urls]
+Homepage = "https://github.com/Small-Voyage/django-llmstxt"
+Source = "https://github.com/Small-Voyage/django-llmstxt"
+Issues = "https://github.com/Small-Voyage/django-llmstxt/issues"
+"Used in production" = "https://www.smallvoyage.com/llms.txt"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-django>=4.9", "ruff>=0.8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/django_llmstxt"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"

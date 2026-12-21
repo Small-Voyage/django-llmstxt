@@ -1,0 +1,20 @@
+{% load llmstxt %}<!doctype html>
+<html><head><title>About | Example</title>
+<meta name="description" content="Who runs   Example, and why.">
+{% llmstxt_links %}
+</head><body>
+<nav><a href="/">Home</a></nav>
+<main>
+<div class="breadcrumbs"><a href="/">Home</a> › About</div>
+<h1>About <em>us</em></h1>
+<p>We are <strong>small</strong><span>and proud</span>.</p>
+<p>See <a href="/contact/">contact</a>, <a href="#top">top</a> or <a href="relative/">a relative page</a>.</p>
+<p><a href="/checkout/start/">Book now</a></p>
+<div aria-hidden="true">decoration</div>
+<div data-llmstxt-skip>skip me</div>
+<img src="/x.jpg" alt="x"><script>alert(1)</script>
+<button>Click</button>
+<ul><li>One</li><li>Two</li></ul>
+</main>
+<footer>footer text</footer>
+</body></html>
