@@ -2,7 +2,7 @@
 
 ## 0.1.0 (2026-12-21)
 
-First release, taken out of the code that serves [smallvoyage.com](https://www.smallvoyage.com)'s llms.txt files.
+First release, on PyPI as `django-llmstxt-kit` (import `django_llmstxt`), taken out of the code that serves [smallvoyage.com](https://www.smallvoyage.com)'s llms.txt files.
 
 - `LlmsTxt` writes llms.txt files in the llmstxt.org layout; `parse` and `validate` read and check them.
 - `LlmsTxtView` serves one per language.

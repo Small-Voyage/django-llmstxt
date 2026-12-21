@@ -24,8 +24,11 @@ Built and used in production at [Small Voyage](https://www.smallvoyage.com), whi
 ## Install
 
 ```bash
-pip install django-llmstxt
+pip install django-llmstxt-kit
 ```
+
+The package is `django-llmstxt-kit` on PyPI (PyPI refuses `django-llmstxt` as too similar to an older, unrelated
+`django-llms-txt`); the import name is `django_llmstxt`.
 
 Python 3.10+ and Django 4.2+.
 
